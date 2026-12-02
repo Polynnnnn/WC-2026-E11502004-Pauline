@@ -233,7 +233,12 @@ PCI = 0
 Submit the screenshot and briefly answer:
 
 1. What do `propagation delay` and the first `Downlink delay` represent? Why might their values not be exactly the same?
+
+propagation delay (20.000000 ms) is the fixed baseline one-way delay manually configured in the RFsimulator. Downlink delay (18.885125 ms) is the actual one-way delay calculated in real time by the LEO channel model. Their values are not identical because the satellite is moving along its orbit, so the real distance between the satellite and the UE changes continuously.
+
 2. Which line proves that the UE successfully found and synchronized with the cell?
+
+Line 99 ([PHY] Initial sync successful, PCI: 0) proves that the UE found and synchronized with the cell. It shows that the UE successfully compensated for the satellite delay and Doppler shift to lock onto PCI 0.
 
 Scoring: complete log screenshot, 3 points; five correct values, 5 points; two reasonable explanations, 7 points.
 
