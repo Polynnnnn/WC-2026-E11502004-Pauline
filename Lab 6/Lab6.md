@@ -218,14 +218,16 @@ Your screenshot must include:
 - The first `Downlink delay` and `Doppler shift SAT->UE`
 - `Initial sync successful` and the PCI
 
+<img width="958" height="343" alt="image" src="https://github.com/user-attachments/assets/9d209dd3-b58b-4e38-b293-809d22fa06e7" />
+
 Record the values from your log:
 
 ```text
-Satellite orbit height = ______ km
-Configured propagation delay = ______ ms
-Observed downlink delay = ______ ms
-Observed DL Doppler shift = ______ kHz
-PCI = ______
+Satellite orbit height = 600.000000 km
+Configured propagation delay = 20.000000 ms
+Observed downlink delay = 18.885125 ms
+Observed DL Doppler shift = 57.341459 kHz
+PCI = 0
 ```
 
 Submit the screenshot and briefly answer:
