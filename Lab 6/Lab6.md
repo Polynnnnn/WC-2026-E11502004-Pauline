@@ -267,21 +267,32 @@ MAC-NR BCCH PDU
 → BCCH-DL-SCH-Message
 → systemInformationBlockType1
 ```
+MIB :
+<img width="959" height="505" alt="image" src="https://github.com/user-attachments/assets/eaf4718b-1a44-45c4-9bea-2093960366fd" />
+
+SIB1
+<img width="958" height="502" alt="image" src="https://github.com/user-attachments/assets/d0ac9cf0-87bf-460b-b970-e1a586717e87" />
 
 Submit one screenshot for MIB and one for SIB1, then record:
 
 ```text
-MIB frame number = ______
-MIB transport channel = ______
-SIB1 frame number = ______
-SIB1 transport channel = ______
-SIB1 trackingAreaCode = ______
+MIB frame number = 1
+MIB transport channel = BCH 0
+SIB1 frame number = 2
+SIB1 transport channel = DL-SCH 4
+SIB1 trackingAreaCode = 00a000
 ```
 
 Briefly answer below the screenshots:
 
 1. Why do MIB and SIB1 appear repeatedly in the PCAP instead of only once?
+
+MIB and SIB1 are broadcast periodically by the gNB so that any UE powering on, entering the cell, or missing a transmission can read them at any time without sending a request first.
+
 2. Even in an NTN experiment, why must the UE obtain MIB and SIB1 before continuing the access procedure?
+
+MIB gives the UE the parameters needed to locate and decode SIB1.
+SIB1 gives the UE cell access information, scheduling details for other system information (such as SIB19), and Random Access (PRACH) configuration needed to send Msg1.
 
 Scoring: two correctly expanded screenshots, 3 points; five correct fields, 2 points; two reasonable explanations, 3 points.
 
