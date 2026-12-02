@@ -76,12 +76,14 @@ sudo -E env RFSIMULATOR=server stdbuf -oL -eL \
   --T_stdout 2 \
   2>&1 | tee lab6-artifacts/Lab6-NTN-gnb.log
 ```
+<img width="955" height="499" alt="image" src="https://github.com/user-attachments/assets/824f11ca-456e-4a65-b6ca-4c7cbd0488b9" />
 
 When the following message appears, leave this terminal running and continue to the next step:
 
 ```text
 T tracer: waiting for connection on 0.0.0.0:2021
 ```
+<img width="482" height="37" alt="image" src="https://github.com/user-attachments/assets/f21c7f03-00cd-4d60-87a1-7c8da112c2f0" />
 
 ### 4.3 Terminal B: Start the T-tracer recorder
 
@@ -93,6 +95,7 @@ Open another terminal, enter the `openairinterface5g` root directory, and run:
   -o lab6-artifacts/Lab6-NTN.raw \
   -on WIRESHARK
 ```
+<img width="958" height="391" alt="image" src="https://github.com/user-attachments/assets/ad48a05a-f345-4aab-8464-2833b8c3fec3" />
 
 After the recorder connects, the gNB will continue starting. Wait until Terminal A displays:
 
@@ -125,6 +128,8 @@ sudo -E stdbuf -oL -eL \
   2>&1 | tee lab6-artifacts/Lab6-NTN-ue.log
 ```
 
+<img width="959" height="506" alt="image" src="https://github.com/user-attachments/assets/8d194a9b-54e2-4a2d-aff9-3f2efb4b15e2" />
+
 Do not omit `prop_delay` or `chanmod`. The UE must load the LEO channel model that matches the gNB so that it can decode the PBCH under the simulated delay and Doppler conditions.
 
 ### 4.5 Confirm the RRC Setup result
@@ -147,6 +152,8 @@ Received NR_RRCSetup
 State = NR_RRC_CONNECTED
 Generating RRCSetupComplete
 ```
+<img width="959" height="389" alt="image" src="https://github.com/user-attachments/assets/8a20baad-85c0-4e09-895b-8ef71da57402" />
+
 
 ### 4.6 Stop the components
 
@@ -182,6 +189,8 @@ Lab6-NTN-ue.log
 Lab6-NTN.raw
 Lab6-NTN-macnr.pcap
 ```
+
+<img width="958" height="386" alt="image" src="https://github.com/user-attachments/assets/a59483d3-8d47-4099-a1c6-9ebacb5db202" />
 
 ## 5. Submission Format
 
