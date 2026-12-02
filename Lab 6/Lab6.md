@@ -321,18 +321,21 @@ MAC-NR BCCH PDU
 → sib19-v1700
 → ntn-Config-r17
 ```
+<img width="959" height="507" alt="image" src="https://github.com/user-attachments/assets/2403fff1-9be1-4782-92b3-f67ea3757312" />
+
 
 Your screenshot must show the SIB19 hierarchy and the main fields under `ntn-Config-r17`. Record:
 
 ```text
-SIB19 frame number = ______
-Transport channel = ______
-ntn-UlSyncValidityDuration-r17 = ______
-cellSpecificKoffset-r17 = ______
-ta-Common-r17 = ______
-ta-CommonDrift-r17 = ______
-ephemerisInfo-r17 type = ______
+SIB19 frame number = 18
+Transport channel = DL-SCH 4
+ntn-UlSyncValidityDuration-r17 = s5 (0)
+cellSpecificKoffset-r17 = 40
+ta-Common-r17 = 4627000
+ta-CommonDrift-r17 = -230000
+ephemerisInfo-r17 type = positionVelocity-r17 (0)
 ```
+<img width="959" height="505" alt="image" src="https://github.com/user-attachments/assets/18009ba5-ace6-4926-b125-6517510df895" />
 
 Next, confirm from the UE log that the UE received SIB19 and calculated NTN compensation:
 
@@ -343,12 +346,21 @@ grep -n -m1 'Found SIB19' \
 grep -n -m1 'timing_advance_ntn:' \
   lab6-artifacts/Lab6-NTN-ue.log | fold -w 110
 ```
+<img width="659" height="143" alt="image" src="https://github.com/user-attachments/assets/6f2d3b33-b678-4428-9c7d-4999c44d29a3" />
 
 Submit one Wireshark screenshot and one UE log screenshot, then briefly answer:
 
 1. Compared with MIB and SIB1, what additional type of information does SIB19 provide?
+
+MIB and SIB1 cover basic cell discovery, access parameters, and RACH configuration, whereas SIB19 provides NTN-specific satellite link compensation data: satellite ephemeris (position and velocity), common timing advance and drift (ta-Common-r17, ta-CommonDrift-r17), uplink synchronization validity duration (ntn-UlSyncValidityDuration-r17), and cell-specific timing offset (cellSpecificKoffset-r17).
+
 2. Why does an NTN UE need timing/drift and satellite position/velocity information?
+
+Because a LEO satellite moves at orbital speed relative to the UE, propagation delay and Doppler shift change continuously. Timing, drift, and ephemeris data allow the UE to compute and track its uplink timing advance and scheduling offset (k2 + k_offset) so its uplink transmissions arrive aligned at the gNB over the long satellite link.
+
 3. Does Wireshark's `cellSpecificKoffset-r17` correspond to `k_offset` in the UE log? What does this comparison prove?
+
+Yes (40 in Wireshark corresponds to k_offset: 40ms in the UE log). Comparing both proves end-to-end handling: Wireshark shows the gNB broadcast the value in SIB19, and the UE log shows the UE received it and applied it in its NTN timing calculation.
 
 Scoring: SIB19 Wireshark screenshot, 2 points; UE log screenshot, 2 points; seven correct fields, 4 points; three reasonable explanations, 4 points.
 
@@ -366,8 +378,8 @@ grep -nE 'PRACH' \
 The UE may transmit PRACH more than once if the first access attempt is not completed. Record the `frame.slot` and `preambleIndex` of each actual transmission in the log, then identify the final transmission that matches the gNB tracer and RAR:
 
 ```text
-Number of PRACH transmissions in UE log = ______
-Successful-chain PRACH frame.slot = ______
+Number of PRACH transmissions in UE log = 215
+Successful-chain PRACH frame.slot = 
 Successful-chain preambleIndex = ______
 ```
 
