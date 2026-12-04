@@ -392,15 +392,21 @@ RACH Preamble chosen
 Record:
 
 ```text
-PRACH tracer frame number = ______
-RAPID = ______
-RACH Attempt Number = ______
+PRACH tracer frame number = 629
+RAPID = 0
+RACH Attempt Number = 0
 ```
+<img width="959" height="507" alt="image" src="https://github.com/user-attachments/assets/cace0455-a9be-4615-9544-098c1fa292b5" />
 
 Submit one UE log screenshot and one Wireshark screenshot, then briefly answer:
 
 1. Which `preambleIndex` in the UE log matches the `RAPID` in the gNB tracer? What does this comparison indicate?
+
+The preambleIndex in the UE log that matches the RAPID in the gNB tracer (for example 0 on Frame 629) is the preamble that was actually detected by the gNB. Comparing them shows that the preamble transmitted by the UE matches the preamble received by the gNB on that attempt.
+
 2. If the UE log contains multiple PRACH transmissions but the gNB tracer shows only one RAPID, can you conclude that the other PRACH transmissions were never sent? Why or why not?
+
+No, we cannot conclude that the other PRACH transmissions were never sent. Because of the long NTN propagation delay, the UE can send multiple preambles before a response arrives, or other attempts may not be shown in that tracer result.
 
 Scoring: two screenshots, 4 points; six correct fields, 3 points; two reasonable explanations, 3 points.
 
@@ -415,17 +421,23 @@ MAC-NR RAR
 If it is not found, search for `RAPID` and select the packet decoded as `MAC-NR RAR`. Expand the RAR and record:
 
 ```text
-RAR frame number = ______
-RA-RNTI = ______
-RAPID = ______
-Timing Advance = ______
-Temporary C-RNTI = ______
+RAR frame number = 630
+RA-RNTI = 57
+RAPID = 0
+Timing Advance = 16
+Temporary C-RNTI = 41893
 ```
+<img width="957" height="506" alt="image" src="https://github.com/user-attachments/assets/40d08c36-4320-4aca-9ee4-99bd39f0967f" />
 
 Submit one screenshot with the RAR fields expanded, then briefly answer:
 
 1. Does the RAR `RAPID` match the `preambleIndex` from the successful chain in Step 1? What does this indicate?
+
+Yes, the RAR RAPID (0) matches the preambleIndex (0) from the matching attempt. This shows that the gNB is responding to the exact PRACH preamble transmitted by the UE.
+
 2. What is the purpose of the `Temporary C-RNTI` assigned by the gNB in the RAR? In which later RRC message should the same RNTI appear again?
+
+The Temporary C-RNTI (41893) is used to identify the UE during Random Access and RRC setup, including for Msg3 scheduling and contention resolution. The same RNTI (41893) should appear again in RRCSetupRequest (Msg3), RRCSetup (Msg4), and RRCSetupComplete.
 
 Scoring: RAR screenshot, 3 points; five correct fields, 4 points; two reasonable explanations, 3 points.
 
@@ -448,20 +460,27 @@ MAC-NR UL-SCH
 → UL-CCCH-Message
 → rrcSetupRequest
 ```
+<img width="959" height="505" alt="image" src="https://github.com/user-attachments/assets/eb0a8aeb-39fb-4f68-bc1e-749e6a52adb7" />
 
 Submit one screenshot with `RRCSetupRequest` expanded and record:
 
 ```text
-RRCSetupRequest frame number = ______
-Context RNTI = ______
-ue-Identity type = ______
-establishmentCause = ______
+RRCSetupRequest frame number = 10811
+Context RNTI = 23120
+ue-Identity type = 6
+establishmentCause = 3
 ```
+<img width="955" height="508" alt="image" src="https://github.com/user-attachments/assets/adf88de9-b0f9-4c15-aa8e-2cf2ec28f580" />
 
 Briefly answer below the screenshot:
 
 1. Does the `Context RNTI` match the RAR `Temporary C-RNTI` from Task 3, Step 2? What does this comparison indicate?
+
+No, Context RNTI (23120) does not match the RAR Temporary C-RNTI (41893) from Task 3, Step 2. This indicates that Frame 10811 belongs to a different random access / RRC setup attempt than Frame 630.
+
 2. Can the RRC connection be considered complete when only `RRCSetupRequest` has been observed? Why or why not?
+
+No, the RRC connection is not complete with only RRCSetupRequest because it is just the UE's initial request; the gNB still needs to send RRCSetup (with contention resolution and radio configuration) and the UE must send RRCSetupComplete.
 
 Scoring: screenshot, 2 points; four correct fields, 1 point; two reasonable explanations, 2 points.
 
@@ -483,21 +502,28 @@ MAC-NR DL-SCH
 → rrcSetup
 → radioBearerConfig
 ```
+<img width="956" height="507" alt="image" src="https://github.com/user-attachments/assets/fe7f56fd-64ca-4768-b462-7ad3eaf1e230" />
+<img width="959" height="509" alt="image" src="https://github.com/user-attachments/assets/aa9bb64e-a0e5-4716-8e3b-02442cf9a167" />
 
 Your screenshot must show `Contention Resolution`, `Context RNTI`, `rrc-TransactionIdentifier`, and `srb-ToAddModList`. Record:
 
 ```text
-RRCSetup frame number = ______
-Context RNTI = ______
-rrc-TransactionIdentifier = ______
-Contention Resolution present = Yes / No
-SRB identity = ______
+RRCSetup frame number = 10835
+Context RNTI = 23120
+rrc-TransactionIdentifier = 1
+Contention Resolution present = Yes 
+SRB identity = 1
 ```
 
 Briefly answer below the screenshot:
 
 1. Is this message sent from the UE to the gNB or from the gNB to the UE? What role does it play in the four-step Random Access/RRC Setup procedure?
+
+This message is sent from the gNB to the UE (Downlink, on RNTI = 23120) as Msg4 in the four-step procedure. It resolves contention for the UE and sets up the RRC connection so the UE can move toward the connected state.
+
 2. `Contention Resolution` and `RRCSetup` appear in the same downlink message, which also contains SRB1 and `masterCellGroup`. What is the gNB completing or configuring here?
+
+The gNB is completing contention resolution and configuring SRB1 (for RRC signaling) along with the initial masterCellGroup radio/MAC/PHY configuration so the UE can exchange RRC messages with the network.
 
 Scoring: screenshot, 2 points; five correct fields, 1 point; two reasonable explanations, 3 points.
 
