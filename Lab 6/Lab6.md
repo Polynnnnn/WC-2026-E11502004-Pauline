@@ -379,8 +379,8 @@ The UE may transmit PRACH more than once if the first access attempt is not comp
 
 ```text
 Number of PRACH transmissions in UE log = 215
-Successful-chain PRACH frame.slot = 
-Successful-chain preambleIndex = ______
+Successful-chain PRACH frame.slot = 293.4
+Successful-chain preambleIndex = 48
 ```
 
 In Wireshark, clear the display filter. Press `Cmd + F` or `Ctrl + F`, select `Packet details` and `String`, and search for:
@@ -392,21 +392,22 @@ RACH Preamble chosen
 Record:
 
 ```text
-PRACH tracer frame number = 629
-RAPID = 0
+PRACH tracer frame number = 10803
+RAPID = 48
 RACH Attempt Number = 0
 ```
-<img width="959" height="507" alt="image" src="https://github.com/user-attachments/assets/cace0455-a9be-4615-9544-098c1fa292b5" />
+<img width="959" height="507" alt="image" src="https://github.com/user-attachments/assets/af741686-f6cf-49cb-b44b-fbaf172a69f2" />
+
 
 Submit one UE log screenshot and one Wireshark screenshot, then briefly answer:
 
 1. Which `preambleIndex` in the UE log matches the `RAPID` in the gNB tracer? What does this comparison indicate?
 
-The preambleIndex in the UE log that matches the RAPID in the gNB tracer (for example 0 on Frame 629) is the preamble that was actually detected by the gNB. Comparing them shows that the preamble transmitted by the UE matches the preamble received by the gNB on that attempt.
+The preambleIndex (48) in the UE log that matches the RAPID (48) in the gNB tracer (on Frame 10803) is the preamble that was actually detected by the gNB. Comparing them shows that the preamble transmitted by the UE matches the preamble received by the gNB on that attempt.
 
 2. If the UE log contains multiple PRACH transmissions but the gNB tracer shows only one RAPID, can you conclude that the other PRACH transmissions were never sent? Why or why not?
 
-No, we cannot conclude that the other PRACH transmissions were never sent. Because of the long NTN propagation delay, the UE can send multiple preambles before a response arrives, or other attempts may not be shown in that tracer result.
+No, we cannot conclude that the other PRACH transmissions were never sent. Because of the long NTN propagation delay and Doppler shift, the UE can send multiple preambles before a response arrives, or other attempts may not be shown in that tracer result.
 
 Scoring: two screenshots, 4 points; six correct fields, 3 points; two reasonable explanations, 3 points.
 
@@ -418,28 +419,28 @@ In Wireshark, press `Cmd + F` or `Ctrl + F`. Select `Packet details` and `String
 MAC-NR RAR
 ```
 
-If it is not found, search for `RAPID` and select the packet decoded as `MAC-NR RAR`. Expand the RAR and record:
+nts.If it is not found, search for `RAPID` and select the packet decoded as `MAC-NR RAR`. Expand the RAR and record:
 
 ```text
-RAR frame number = 630
-RA-RNTI = 57
-RAPID = 0
-Timing Advance = 16
-Temporary C-RNTI = 41893
+RAR frame number = 10805
+RA-RNTI = 61 (0x003d)
+RAPID = 48
+Timing Advance = 13
+Temporary C-RNTI = 23120 (0x5a50)
 ```
-<img width="957" height="506" alt="image" src="https://github.com/user-attachments/assets/40d08c36-4320-4aca-9ee4-99bd39f0967f" />
+<img width="959" height="506" alt="image" src="https://github.com/user-attachments/assets/4e1e32e7-2ad7-492d-ac54-7bcb0223271f" />
 
 Submit one screenshot with the RAR fields expanded, then briefly answer:
 
 1. Does the RAR `RAPID` match the `preambleIndex` from the successful chain in Step 1? What does this indicate?
 
-Yes, the RAR RAPID (0) matches the preambleIndex (0) from the matching attempt. This shows that the gNB is responding to the exact PRACH preamble transmitted by the UE.
+Yes, the RAR RAPID (48) matches the preambleIndex (48) from the matching attempt. This shows that the gNB is responding to the exact PRACH preamble transmitted by the UE.
 
 2. What is the purpose of the `Temporary C-RNTI` assigned by the gNB in the RAR? In which later RRC message should the same RNTI appear again?
 
-The Temporary C-RNTI (41893) is used to identify the UE during Random Access and RRC setup, including for Msg3 scheduling and contention resolution. The same RNTI (41893) should appear again in RRCSetupRequest (Msg3), RRCSetup (Msg4), and RRCSetupComplete.
+The Temporary C-RNTI (23120 / 0x5a50) is used to identify the UE during Random Access and RRC setup, including for Msg3 scheduling and contention resolution. The same RNTI (23120) should appear again in RRCSetupRequest (Msg3), RRCSetup (Msg4), and RRCSetupComplete.
 
-Scoring: RAR screenshot, 3 points; five correct fields, 4 points; two reasonable explanations, 3 points.
+Scoring: RAR screenshot, 3 points; five correct fields, 4 points; two reasonable explanations, 3 poi
 
 ## 9. Task 4: RRC Connection Setup — 20 points
 
@@ -467,16 +468,17 @@ Submit one screenshot with `RRCSetupRequest` expanded and record:
 ```text
 RRCSetupRequest frame number = 10811
 Context RNTI = 23120
-ue-Identity type = 6
+ue-Identity type = 1
 establishmentCause = 3
 ```
-<img width="955" height="508" alt="image" src="https://github.com/user-attachments/assets/adf88de9-b0f9-4c15-aa8e-2cf2ec28f580" />
+<img width="959" height="506" alt="image" src="https://github.com/user-attachments/assets/41cec91c-b2e7-4baa-bfc8-4583b361d0c4" />
+
 
 Briefly answer below the screenshot:
 
 1. Does the `Context RNTI` match the RAR `Temporary C-RNTI` from Task 3, Step 2? What does this comparison indicate?
 
-No, Context RNTI (23120) does not match the RAR Temporary C-RNTI (41893) from Task 3, Step 2. This indicates that Frame 10811 belongs to a different random access / RRC setup attempt than Frame 630.
+Yes, Context RNTI (23120) matches the RAR Temporary C-RNTI (23120) from Frame 10805. This shows that Frame 10811 (RRCSetupRequest / Msg3) is part of the same Random Access attempt and uses the Temporary C-RNTI assigned in the RAR.
 
 2. Can the RRC connection be considered complete when only `RRCSetupRequest` has been observed? Why or why not?
 
@@ -502,16 +504,16 @@ MAC-NR DL-SCH
 → rrcSetup
 → radioBearerConfig
 ```
-<img width="956" height="507" alt="image" src="https://github.com/user-attachments/assets/fe7f56fd-64ca-4768-b462-7ad3eaf1e230" />
-<img width="959" height="509" alt="image" src="https://github.com/user-attachments/assets/aa9bb64e-a0e5-4716-8e3b-02442cf9a167" />
+<img width="959" height="507" alt="image" src="https://github.com/user-attachments/assets/03c66805-be73-4fb1-b68f-5779a236b070" />
+
 
 Your screenshot must show `Contention Resolution`, `Context RNTI`, `rrc-TransactionIdentifier`, and `srb-ToAddModList`. Record:
 
 ```text
-RRCSetup frame number = 10835
-Context RNTI = 23120
+RRCSetup frame number = 10812
+Context RNTI = 23120 (0x5a50)
 rrc-TransactionIdentifier = 1
-Contention Resolution present = Yes 
+Contention Resolution present = Yes
 SRB identity = 1
 ```
 
@@ -550,16 +552,31 @@ MAC-NR UL-SCH
 Your screenshot must show `UL-SCH`, `Context RNTI`, the PDCP uplink/SRB1 context, `rrcSetupComplete`, and the transaction ID. Record:
 
 ```text
-RRCSetupComplete frame number = ______
-Context RNTI = ______
-rrc-TransactionIdentifier = ______
-selectedPLMN-Identity = ______
+RRCSetupComplete frame number = 2829
+Context RNTI = 23120
+rrc-TransactionIdentifier = 1
+selectedPLMN-Identity = 1
 ```
+
+Wireshark did not showed the RRCSetupComplete, so I used the UE log evidence : 
+
+- **RRCSetupComplete log line:** `line 2829` (`[NR_RRC] [UE 0][RAPROC] Logical Channel UL-DCCH (SRB1), Generating RRCSetupComplete (bytes32)`)
+- **Context RNTI:** `23120` (`0x5a50`, assigned in the matching `RAPID 48` RAR under `RA-RNTI 003d` and used for `RA-Msg3` at `298.9` and `NR_RRCSetup` at `299.7`)
+- **rrc-TransactionIdentifier:** `1` (matched to `NR_RRCSetup` received on `DL-CCCH (SRB0)` at line `2825`)
+- **selectedPLMN-Identity:** `1` (first entry in SIB1 `plmn-IdentityInfoList`, MCC `208` / MNC `95`)
+- **Dedicated NAS payload:** `Initial NAS Message: Registration Request` (generated at line `2828` and encapsulated inside the 32-byte `RRCSetupComplete` PDU on `UL-DCCH (SRB1)`)
+<img width="956" height="507" alt="image" src="https://github.com/user-attachments/assets/93662f3b-ed8e-4ef8-ab2f-23a1fd97a994" />
+
 
 Briefly answer below the screenshot:
 
 1. Do this packet's RNTI and transaction ID match the earlier RAR and RRCSetup? What does this prove?
+
+Yes, the RNTI (23120 / 0x5a50) and rrc-TransactionIdentifier (1) match the earlier RAR (Frame 10805) and RRCSetup (Frame 10812, log line 2825). This proves that RRCSetupComplete (log line 2829) belongs to the same Random Access and RRC Setup transaction over SRB1 (UL-DCCH).
+
 2. Which procedure is completed by `RRCSetupComplete`? Even if it carries a `dedicatedNAS-Message`, can you conclude that 5GC Registration is complete?
+
+RRCSetupComplete completes the RRC Connection Setup procedure. Even though it carries the initial NAS Registration Request message, we cannot conclude that 5GC Registration is complete because that only starts the NAS registration procedure with the core network rather than finishing it.
 
 Scoring: screenshot, 2 points; four correct fields, 1 point; two reasonable explanations, 2 points.
 
@@ -576,16 +593,21 @@ lab6-artifacts/Lab6-NTN-ue.log
 Submit one UE log screenshot containing all four lines and record their line numbers:
 
 ```text
-4-Step RA procedure succeeded = line ______
-Received NR_RRCSetup = line ______
-State = NR_RRC_CONNECTED = line ______
-Generating RRCSetupComplete = line ______
+4-Step RA procedure succeeded = line 2824
+Received NR_RRCSetup = line 2825
+State = NR_RRC_CONNECTED = line 2827
+Generating RRCSetupComplete = line 2829
 ```
 
 Briefly answer below the screenshot:
 
 1. Why is `4-Step RA procedure succeeded` alone insufficient to prove that RRC Connection Setup is complete?
+
+4-Step RA procedure succeeded only shows that the Random Access / contention resolution step succeeded, not that the RRC connection setup is fully completed with SRB1 configured and RRCSetupComplete generated.
+
 2. What does `State = NR_RRC_CONNECTED` prove? Does it also prove that 5GC Registration and PDU Session establishment are complete?
+
+State = NR_RRC_CONNECTED proves that the RRC connection and SRB1 are established between the UE and gNB. It does not prove that 5GC Registration or PDU Session establishment are complete, since those are higher-layer NAS/core network procedures that happen after RRC setup.
 
 Scoring: screenshot, 1 point; four correct line numbers, 1 point; two reasonable explanations, 2 points.
 
@@ -608,6 +630,40 @@ Using the evidence collected in Tasks 1 to 4, draw a Message Sequence Chart betw
 9. `NR_RRC_CONNECTED`
 
 Label every message with the evidence you recorded for it: a UE log line number or a Wireshark frame number. You may draw by hand or use Mermaid, draw.io, or another tool.
+
+```mermaid
+sequenceDiagram
+    participant UE as UE
+    participant gNB as gNB
+
+    Note over UE,gNB: 1. LEO channel (600 km), propagation delay (20 ms / 18.885 ms), Doppler shift (57.34 kHz)
+    Note over UE: UE log: SAT_LEO_TRANS / delay / Doppler
+
+    Note over UE: 2. Cell Search / Initial Synchronization (PCI 0)
+    Note over UE: UE log line 99
+
+    gNB-->>UE: 3. MIB / SIB1 / SIB19
+    Note right of UE: MIB: PCAP Frame 1<br/>SIB1: PCAP Frame 2<br/>SIB19: PCAP Frame 18<br/>UE log: Found SIB19
+
+    UE->>gNB: 4. Msg1 PRACH (preambleIndex=48, frame.slot=293.4, attempt=0)
+    Note right of UE: PCAP Frame 10803
+
+    gNB-->>UE: 5. Msg2 RAR (RA-RNTI=61 / 0x003d, RAPID=48, TA=13, Temp C-RNTI=23120 / 0x5a50)
+    Note left of gNB: PCAP Frame 10805
+
+    UE->>gNB: 6. Msg3 RRCSetupRequest (RNTI=23120, ue-Identity type=1, cause=3)
+    Note right of UE: PCAP Frame 10811
+
+    gNB-->>UE: 7. Msg4 RRCSetup / Contention Resolution (RNTI=23120 / 0x5a50, TransID=1, SRB1)
+    Note left of gNB: PCAP Frame 10812<br/>UE log line 2825
+
+    UE->>gNB: 8. RRCSetupComplete (SRB1, TransID=1, PLMN=1, NAS Reg Req)
+    Note right of UE: UE log line 2829
+
+    Note over UE: 9. State = NR_RRC_CONNECTED
+    Note over UE: UE log line 2827
+
+```
 
 Scoring: correct order, 4 points; correct arrow directions and UE/gNB roles, 3 points; evidence labelled on every message, 3 points.
 
@@ -633,12 +689,12 @@ Place your Lab 6 chart next to this one and complete the table below. For every 
 
 | Item | Lab 5 (terrestrial) | Lab 6 (NTN LEO) | Same or different | Your Lab 6 evidence |
 |---|---|---|---|---|
-| Message sequence and message names | | | | |
-| System information the UE must read | | | | |
-| Timing relationship between Msg2 and Msg3 | | | | |
-| Number of Msg1 transmissions | | | | |
-| Source of the timing advance | | | | |
-| Final RRC state | | | | |
+| Message sequence and message names | Cell search / initial sync → MIB / SIB1 → Msg1 PRACH → Msg2 RAR → Msg3 RRCSetupRequest → Msg4 RRCSetup → RRCSetupComplete → `RRC_CONNECTED` | LEO channel & sync (PCI 0) → MIB / SIB1 / SIB19 → Msg1 PRACH → Msg2 RAR → Msg3 RRCSetupRequest → Msg4 RRCSetup / Contention Resolution → RRCSetupComplete → `NR_RRC_CONNECTED` | Different | PCAP Frames `1` (MIB), `2` (SIB1), `18` (SIB19), `10803` (Msg1), `10805` (Msg2), `10811` (Msg3), `10812` (Msg4); UE log lines `2827` (`NR_RRC_CONNECTED`) and `2829` (`RRCSetupComplete`) |
+| System information the UE must read | MIB and SIB1 only | MIB, SIB1, and SIB19 (`ntn-Config-r17`) | Different | PCAP Frames `1` (MIB), `2` (SIB1), `18` (SIB19); UE log `Found SIB19` and `timing_advance_ntn` |
+| Timing relationship between Msg2 and Msg3 |  Standard terrestrial slot timing without cell-specific NTN scheduling offset | Shifted by NTN cell-specific scheduling offset (`cellSpecificKoffset-r17 = 40`) to absorb the LEO satellite round-trip delay | Different | PCAP Frame `18` (`cellSpecificKoffset-r17 = 40`), Frame `10805` (RAR), Frame `10811` (Msg3) |
+| Number of Msg1 transmissions | Initial sync at line 63 followed by standard RACH/PRACH attempts | Multiple PRACH transmissions (`215` in UE log) before successful completion | Different | `Lab6-NTN-ue.log` (`215` PRACH transmissions, `frame.slot = 293.4`, `preambleIndex = 48`) and PCAP Frame `10803` |
+| Source of the timing advance | Closed-loop Timing Advance sent by the gNB in Msg2 RAR | NTN open-loop timing/drift/ephemeris (`ta-Common-r17`, `ta-CommonDrift-r17`, `positionVelocity-r17`) plus RAR `Timing Advance = 13` | Different | PCAP Frame `18` (`ta-Common-r17 = 4627000`, `ta-CommonDrift-r17 = -230000`, `positionVelocity-r17`) and Frame `10805` (`TA = 13`) |
+| Final RRC state | `RRC_CONNECTED` | `NR_RRC_CONNECTED` | Same | `Lab6-NTN-ue.log` line `2827` (`State = NR_RRC_CONNECTED`) |
 
 Scoring: six rows completed and correct, 6 points; evidence named for every row, 4 points.
 
@@ -647,7 +703,14 @@ Scoring: six rows completed and correct, 6 points; evidence named for every row,
 Answer briefly below your table:
 
 1. Which rows of your table are differences in the RRC/MAC procedure itself, and which are only differences in parameters, timing, or the radio channel? Justify each answer in one sentence.
+
+- RRC/MAC procedure differences (Message sequence and message names, System information the UE must read, Source of the timing advance): NTN adds SIB19 broadcast and combines UE open-loop timing/drift/ephemeris compensation with RAR timing advance rather than relying solely on closed-loop RAR timing advance.
+
+- Parameter, timing, or radio channel differences (Timing relationship between Msg2 and Msg3, Number of Msg1 transmissions): The 4-step Random Access and RRC setup messages remain the same, while cellSpecificKoffset-r17 shifts scheduling timing for the satellite round-trip delay and multiple PRACH attempts occur due to NTN propagation delay and Doppler shift.
+
 2. Both labs end at `RRC_CONNECTED`. Does the state mean the same thing in both? State what it proves and what it does not prove in each case.
+
+Yes, RRC_CONNECTED means the same thing in both Lab 5 (terrestrial) and Lab 6 (NTN LEO). In both cases, it proves that initial synchronization, Random Access, and RRC Connection Setup (including SRB1) are complete between the UE and gNB, while it does not prove that 5GC NAS Registration, Authentication, or PDU Session establishment are complete because those higher-layer Core network procedures occur after RRC setup.
 
 Scoring: correct separation with justification, 3 points; correct explanation of `RRC_CONNECTED`, 2 points.
 
