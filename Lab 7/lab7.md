@@ -676,6 +676,26 @@ Include these messages in the correct order and direction:
 
 Label every message with your own evidence: a log file and a line number.
 You may draw by hand or use Mermaid, draw.io, or another tool.
+ 
+```mermaid
+sequenceDiagram
+    participant xApp as KPM xApp
+    participant RIC as Near-RT RIC
+    participant gNB as gNB (E2 Agent)
+
+    gNB->>RIC: 1. E2 Setup Request (gnb.log:136, ric.log:16)
+    RIC-->>gNB: 2. E2 Setup Response (ric.log:17-24, gnb.log:137)
+    xApp->>RIC: 3. E42 Setup Request (xapp-kpm.log:22-24)
+    RIC-->>xApp: 4. E42 Setup Response (xapp-kpm.log:25)
+    xApp->>RIC: 5. RIC Subscription Request [RAN_FUNC_ID 2] (xapp-kpm.log:26)
+    RIC-->>xApp: 6. RIC Subscription Response (xapp-kpm.log:27-28)
+    loop Repeats periodically (xapp-kpm.log:30-1120)
+        gNB->>RIC: 7. RIC Indication (KPM report) (xapp-kpm.log:30)
+        RIC-->>xApp: 7. RIC Indication (KPM report) (xapp-kpm.log:30)
+    end
+ ```
+
+
 
 Scoring: correct order, 3 points; correct directions and endpoints, 2 points;
 evidence labelled on every message, 2 points.
