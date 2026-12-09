@@ -321,6 +321,8 @@ cd ~/openairinterface5g
 grep -naEi 'E2 NODE|E2 AGENT|E2.?SETUP' lab7-artifacts/gnb.log
 ```
 
+<img width="938" height="315" alt="image" src="https://github.com/user-attachments/assets/0dd6791b-e178-4bf4-997b-cd67d6da5f0a" />
+
 Find and record:
 
 ```text
@@ -352,6 +354,8 @@ Node ID reported by the RIC = 3584
 RAN type reported by the RIC = ngran_gNB
 One accepted RAN Function = RAN function ID 2 with def = ORAN-E2SM-KPM
 ```
+
+<img width="885" height="224" alt="image" src="https://github.com/user-attachments/assets/69e9d460-3fa4-4fed-92f8-014210ca7a3f" />
 
 Complete this table:
 
@@ -399,6 +403,8 @@ Highlight each one.
 | The line reporting the number of connected E2 nodes | 3 |
 | The `E2 node 0 info` line, including PLMN and RAN type | 3 |
 | The line listing supported RAN Function IDs | 2 |
+
+<img width="885" height="216" alt="image" src="https://github.com/user-attachments/assets/2f956084-9641-4077-a5ab-0d5eade67c6e" />
 
 Record:
 
@@ -529,6 +535,7 @@ Find lines equivalent to:
 [xApp]: E42 RIC SUBSCRIPTION REQUEST tx RAN_FUNC_ID 2 ...
 [xApp]: SUBSCRIPTION RESPONSE rx
 ```
+<img width="721" height="160" alt="image" src="https://github.com/user-attachments/assets/ee07c1a4-f4f4-483e-963c-216c967c9074" />
 
 Record:
 
@@ -558,6 +565,8 @@ UE ID type = ...
 DRB.UEThpDl = ...
 DRB.UEThpUl = ...
 ```
+<img width="721" height="219" alt="image" src="https://github.com/user-attachments/assets/b9089c4e-fe8c-4733-bdef-0ea8b4ec648e" />
+
 
 The xApp also prints long reports beginning with `CARR.PDSCHMCSDist[...]`.
 Those are cell-level MCS-distribution reports. They are valid KPM data, but do
@@ -596,6 +605,10 @@ Select one representative UE-level report per condition and complete:
 | DL (`-R`) | `31099.16 [kbps]` | `266.09 [kbps]` | `30 [%]` | `7 [%]` | `25` |
 | UL (no `-R`) | `278.64 [kbps]` | `27079.61 [kbps]` | `1 [%]` | `98 [%]` | `74` |
 
+<img width="721" height="219" alt="image" src="https://github.com/user-attachments/assets/42acdadc-fe5d-4824-9be5-ce30d8da9440" />
+<img width="868" height="73" alt="image" src="https://github.com/user-attachments/assets/b73c1deb-1fca-48d8-9347-f2006e90c90e" />
+
+
 Scoring: completed table with three conditions, 7 points; report numbers
 identified, 3 points.
 
@@ -605,7 +618,9 @@ Submit one screenshot of a UE-level KPM report taken during the DL run, plus
 the matching iperf3 summary. Briefly explain which values show that the
 direction is downlink.
 
+<img width="660" height="219" alt="image" src="https://github.com/user-attachments/assets/e7889d03-b1fb-417d-9c2b-86f64cfe5e13" />
 
+In Report 25 (paired with the iperf3 -R summary), the traffic is clearly going downlink because DRB.UEThpDl jumps to 31099.16 [kbps] (around 31.1 Mbps) and DRB.PdcpSduVolumeDL reaches 31 [Mb], while DRB.UEThpUl stays much lower at 266.09 [kbps] (DRB.PdcpSduVolumeUL = 0 [Mb]). On the radio side, downlink PRB usage goes up to RRU.PrbTotDl = 30 [%], compared to RRU.PrbTotUl = 7 [%] in uplink (mainly for TCP ACKs and control/feedback traffic).
 
 ### Step 3: Uplink evidence — 6 points
 
@@ -613,6 +628,7 @@ Submit one screenshot of a UE-level KPM report taken during the UL run, plus
 the matching iperf3 summary. Briefly explain which values show that the
 direction is uplink.
 
+<img width="842" height="138" alt="image" src="https://github.com/user-attachments/assets/8f3e7eec-c8a6-4803-814e-648fd0d0b5a0" />
 
 
 In Report 74 (along with the iperf3 output at 26.1 Mbits/sec sender and 24.4 Mbits/sec receiver), the traffic is clearly going uplink because DRB.UEThpUl jumps to 27079.61 [kbps] (about 27.1 Mbps) and DRB.PdcpSduVolumeUL hits 26 [Mb], while DRB.UEThpDl drops back to 278.64 [kbps] (DRB.PdcpSduVolumeDL = 0 [Mb]). On the radio side, uplink PRB usage goes almost all the way up to RRU.PrbTotUl = 98 [%], while downlink PRB usage drops to RRU.PrbTotDl = 1 [%] (mostly just TCP ACKs and control/scheduling traffic).
