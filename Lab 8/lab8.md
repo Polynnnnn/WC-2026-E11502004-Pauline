@@ -1,5 +1,7 @@
 # Lab 8: Channel Models and KPM Observation (Student Guide)
 
+Note: Because my own files/runs did not work as expected during this lab, I used the files and artifacts provided by Abel to perform the analysis and complete the responses below.
+
 ## 1. Lab Objectives
 
 Lab 7 established the gNB–RIC–KPM xApp pipeline using the rfsimulator's default
